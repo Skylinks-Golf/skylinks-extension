@@ -34,6 +34,8 @@ The Skylinks extension (`dev-lc` branch, `extension/orders/portals.js` + `sipmar
    It writes `<outdir>/<CODE>.json` per portal vendor with `start`, `lines` (item, cases, vendor code), `stateJs`, `fillJs`, `verifyJs`, and prints which vendors have no worker (Sam's Club).
 2. Open all portal vendor tabs first in one batch (`start` from each file; Sam's Club: https://www.samsclub.com/buy-it-again). Tell the person once: "Opened <names>. If a tab asks you to sign in, sign in there."
 3. One vendor at a time: run `stateJs` in its tab with `javascript_tool`. If it's a sign-in page, note it and move on. If it's signed in but on another page, go to `start`. Then run `fillJs` (it returns what it added and skipped). For Breakthru run `verifyJs` after. Read the cart total and give a one-line update ("SF Naturals: 6 lines, 7 cases, $268.40, under the $350 minimum").
+   - Known: SF Naturals changed its layout (Nov 30); `worker-snippets.js` patches the worker for it. If a worker skips **every** line as "not on the list", the site changed again: look at one row's text and adjust, don't fill by hand item by item.
+   - Southern Wine's list only has item numbers for some lines; for the rest, read the list's cards (name, size, per case) and match by name, then run the worker with those item numbers.
 4. Anything the worker skipped, and vendors with no worker (Sam's Club): use the **site notes** and **matching** below by hand, or list them for the person.
 5. Signed-out vendors: ask the person to sign in, wait, re-check their tabs (up to about 15 minutes), then fill.
 
@@ -45,7 +47,7 @@ The Skylinks extension (`dev-lc` branch, `extension/orders/portals.js` + `sipmar
 - Breakthru: https://now.breakthrubev.com/my-account/favoritesDetail/8878406828733 (type cases in the row's CSE(s) box, then Add to Cart; other rows stay 0).
 - Muscle Foods: https://shop.musclefoodsusa.com/wish, list "Skylinks Weekly Reorder" (type quantity, then ADD TO CART).
 - Southern Wine (Proof): https://shop.sgproof.com/ > Lists > "Weekly Reorder List" (type cases, then that row's Add to Cart).
-- Sam's Club: https://www.samsclub.com/buy-it-again (only items listed there).
+- Sam's Club: https://www.samsclub.com/buy-it-again (only items listed there). It pages with `?page=N` (about 11 pages); each item has a button with aria-label `Add to Cart - <exact name>` (adds 1). The header `Cart contains N items Total Amount $x` shows the count. No catalog search on Sam's (manual only).
 
 ## Matching (by hand)
 
