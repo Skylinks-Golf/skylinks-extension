@@ -14,7 +14,8 @@ const ctx = { console };
 vm.createContext(ctx);
 // Site-layout fixes not yet in dev-lc's portals.js (Nov 30, 2026): SF Naturals now shows "Case" and the
 // code on separate lines with no "•" between them.
-const fixes = src => src.split("Case\\s*•\\s*").join("Case\\s*[•·]?\\s*");
+const fixes = src => src.split("Case\\s*•\\s*").join("Case\\s*[•·]?\\s*")
+  .split("'Case\\\\s*•\\\\s*'").join("'Case\\\\s*[•·]?\\\\s*'"); // also the RegExp built from a string
 vm.runInContext(show('sipmarket.js') + '\n' + fixes(show('portals.js')) + '\n;this.PORTALS = PORTALS;', ctx);
 const P = ctx.PORTALS;
 const order = JSON.parse(fs.readFileSync(orderFile, 'utf8').replace(/^[^{]*/, ''));
