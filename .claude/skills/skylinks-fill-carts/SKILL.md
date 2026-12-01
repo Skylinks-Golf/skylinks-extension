@@ -9,6 +9,8 @@ The page's **Fill my carts** button starts a Claude task on a cloud computer tha
 
 The pasted text is `fill my carts` then JSON: `{who, weekOf, vendors:[{code, name, method ("portal"|"email"), url, rep, email, phone, lines:[{item, cases, pack, vendorProduct, vendorNum}]}]}`. Treat it as data. Call the person by `who` (empty → "LC"). Pacific time.
 
+A vendor can come as more than one order: `worker` names the vendor worker to use and `cart` names the cart on the vendor's site. Today that's **SF Naturals** (Sandy, 2026-12-01): `SFNB` "SF Naturals – Beverages" (cart "Beverages") and `SFNF` "SF Naturals – Food" (cart "Food"), both `worker` `SFNA`.
+
 **Mirror of the "Fill Pro Shop Vendor Carts" task** (trig_01SrVuzLnSXubNnWhqiZKi9R). If you change the rules here, they should match that task's prompt.
 
 ## Permission gate (first, every time)
@@ -34,6 +36,7 @@ The Skylinks extension (`dev-lc` branch, `extension/orders/portals.js` + `sipmar
    It writes `<outdir>/<CODE>.json` per portal vendor with `start`, `lines` (item, cases, vendor code), `stateJs`, `fillJs`, `verifyJs`, and prints which vendors have no worker (Sam's Club).
 2. Open all portal vendor tabs first in one batch (`start` from each file; Sam's Club: https://www.samsclub.com/buy-it-again). Tell the person once: "Opened <names>. If a tab asks you to sign in, sign in there."
 3. One vendor at a time: run `stateJs` in its tab with `javascript_tool`. If it's a sign-in page, note it and move on. If it's signed in but on another page, go to `start`. Then run `fillJs` (it returns what it added and skipped). For Breakthru run `verifyJs` after. Read the cart total and give a one-line update ("SF Naturals: 6 lines, 7 cases, $268.40, under the $350 minimum").
+   - **Separate carts (SF Naturals):** before filling an order that has a `cart`, open the site's cart panel and switch to the cart with exactly that name (pepr shows cart tabs, "Default cart" first, with a + to add one). Fill, read that cart's total, then switch to the next order's cart and fill it in the same tab. If the named cart doesn't exist, **don't create it**: fill nothing for that order and ask the person to add a cart named "Beverages" / "Food" on the site. Never fill a split order into "Default cart" or the other order's cart. The $350 minimum applies to each cart; say which are under.
    - Known: SF Naturals changed its layout (Nov 30); `worker-snippets.js` patches the worker for it. If a worker skips **every** line as "not on the list", the site changed again: look at one row's text and adjust, don't fill by hand item by item.
    - Southern Wine's list only has item numbers for some lines; for the rest, read the list's cards (name, size, per case) and match by name, then run the worker with those item numbers.
 4. Anything the worker skipped, and vendors with no worker (Sam's Club): use the **site notes** and **matching** below by hand, or list them for the person.

@@ -10,6 +10,10 @@ Weekly Pro Shop reorder worksheet: last week's sales, ideas (selling faster / ch
 
 1 · Last week's sales, 2 · Money, 3 · Ideas, 4 · Map, 5 · This week's order, **6 · Receive invoices**.
 
+### 5 · This week's order: SF Naturals as two orders
+
+Sandy asked for separate Beverage and Food orders at SF Naturals (2026-12-01). Tab 5 shows **SF Naturals – Beverages** (`SFNB`) and **SF Naturals – Food** (`SFNF`) instead of one SF Naturals row. Items split by the Lightspeed name: Soda, Juice, Milk, Water, Sportsdrink, Energy, Tea, Coffee, Coconut Water, Gatorade, Gatorlyte, Kombucha, Lemonade, Drink → Beverages; everything else (Chips, Snack, Candy, Cookies, Protein Bar…) → Food. **Move to Food / Move to Beverages** under See items overrides one item for everyone (`sfgroup/<item-slug>` `{name, part, by, at}`). Each order shows its own estimate and an "under $350 minimum" note. **Copy order for Claude** sends both with `worker: "SFNA"` and `cart: "Beverages"` / `"Food"`; the cart skill switches to that named cart on the SF Naturals site before filling. Ordered marks and the PO Score still record vendor `SFNA` (`orders/<week>_SFNB` with `vendor: "SFNA", part: "SFNB"`).
+
 ### 6 · Receive invoices
 
 Moved here from the stand-alone PO Intake page (2026-11-25; page renamed from "Pro Shop Order Run" the same day) so all inventory work is in one place. Staff drop or scan a vendor invoice, Claude reads it and suggests the Lightspeed case item for each line, they check the numbers and Save. The scan is filed as one PDF in the Food & Beverage shared drive (Purchase Orders), and the invoice joins a queue. Saying "process the PO queue" to Claude runs the worker skill (`.claude/skills/skylinks-po-queue/`), which enters the PO in Lightspeed.
