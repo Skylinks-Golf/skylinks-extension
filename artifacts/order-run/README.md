@@ -32,7 +32,7 @@ Moved here from the stand-alone PO Intake page (2026-11-25; page renamed from "P
 ## How the numbers work
 
 - **Pace:** average weekly units over the last 4 weeks.
-- **Par:** pace × weeks until the next delivery, plus a cushion.
+- **Par:** pace × weeks between orders × **1.3 cushion** (LC, 2026-12-01). Weeks between orders: GoldenBrands and the small breweries (Altamont, Alameda, Epidemic, Del Cielo, Western Flyer, 5 Suns) 2; Markstein, Titleist and VW Golf 4 (monthly); everyone else 1. A par typed on the Map is also multiplied by 1.3. Set in `CUSHION` and `ORDER_WEEKS` in `index.html`.
 - **Cases:** what it takes to get back to par, rounded up to whole cases and capped at about 4 weeks of sales (1 case is always allowed).
 - **Negative stock:** when Lightspeed shows negative stock, the order replaces last week's sales instead of filling to par.
 - **Nothing is ordered or sent from the page.** Staff place orders. Quantity edits and Done checks are saved only in that browser.
