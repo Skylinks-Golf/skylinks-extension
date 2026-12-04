@@ -43,10 +43,21 @@ Weekly Pro Shop ordering and PO entry were done last minute and by hand: guessin
 - Reads: Lightspeed Retail (sales, stock, case sizes, vendor per item, costs); Google Drive (invoice scans); the vendor table (ordering method, rep first name, business email, portal link, delivery cadence).
 - Writes: through Claude runs only, never from the page itself: Lightspeed Retail POs, item costs and case breakdowns; vendor carts (up to the cart).
 - Stores: artifact storage (queue, pars, vendor groups, quantity edits, Done checks).
+- Snapshot copy: vendor/item matches and pars are also in Supabase (see 4a). The page does not read or write it yet.
 - Source of truth: Lightspeed for sales, stock, items and POs; the vendor table for ordering methods; the invoice for what arrived.
 
+#### 4a. Supabase table `public.vendor_items` (snapshot)
+- **Purpose:** one row per Lightspeed item per vendor per location, holding the vendor's SKU, product name, case size, match status and par. It is the start of the Items view, which will let staff see and edit vendor matches outside the page.
+- **Where:** Supabase project "Skylinks Data". Row level security is on with no policies and no anon or signed-in grants, so only server-side tools can read it.
+- **Key:** `location` (Buchanan or Brentwood), `item_id` (Lightspeed item ID) and `vendor` (vendor code, e.g. `GOLD`, `MARK`, `BRKT`).
+- **Columns:** `vendor_sku`, `vendor_product`, `vendor_case_size` (singles per case, always above 0), `match_status` (`confirmed`, `needs_review` or `not_carried`), `par_cases`, `par_basis` (default `before_1.3x`: par before the 1.3× cushion), `notes`, `confirmed_by`, `confirmed_at`, `updated_at`.
+- **Case size:** stored as singles. Where a vendor lists packs per case (Markstein), it is packs × pack size.
+- **Loaded so far (2026-12-04, Buchanan):** GoldenBrands 81, Markstein 50, Breakthru 29. Items whose name matched only archived Lightspeed items were skipped.
+- **Snapshot, not master:** the page's own storage (collection `map`) stays the master until the Items view works. Until then, a change made on the page does not reach the table.
+- **Cutover:** when the Items view is ready, reload the table from the page's storage once (per vendor: clear its rows, then load again), check the counts, then switch the page to read and write the table. After that the table is the master and the page storage is retired. Deleting rows in the reload needs Ian's typed "approve".
+
 ### 5. Never
-- Never checks out, submits or pays for an order, or changes payment, account or delivery details. A person (LC, Daniel, Brandon or Ian) submits every order.
+- Never checks out, submits or pays for an order, or changes payment, account or delivery details. A person (LC, Daniel or Ian) submits every order.
 - Never sends email by itself. It opens a Gmail draft the person reviews and sends.
 - Never stores or asks for vendor portal logins or passwords. Staff sign in themselves.
 - Never adds customer, member, payroll or card data. Vendor rep business contacts are allowed (Ian, 2026-11-04).
@@ -82,6 +93,8 @@ Changes go through a PR to `main`, then LC republishes to the same artifact link
 - Q3 (LC): confirm the vendor delivery cadences still marked "(guess)".
 - Q4 (Ian): approve this spec as Tier 1 once LC confirms it.
 - Q5 (LC, Ian): does Skylinks Weekly Ordering (CAR-112) duplicate this tool? If so, retire it.
+- Q6 (LC, Ian): what counts as "the Items view works" for the `vendor_items` cutover (4a)?
 
 ## Change log
 - 2026-12-04: Draft written from the registry record and repo for LC to confirm (Claude, directed by Ian).
+- 2026-12-04: Added the Supabase `vendor_items` snapshot (4a) and cutover question Q6; removed Brandon from the order submitters (he has left). Claude, directed by Ian.
