@@ -14,7 +14,9 @@ artifacts/
 
 | Slug | Artifact | Owner |
 |---|---|---|
-| `order-run` | [Pro Shop Order Run](https://claude.ai/artifact/A46JNVDxUR84mEGpHv8Ujq) | LC |
+| `order-run` | [Pro Shop Ordering & Receiving](https://claude.ai/artifact/A46JNVDxUR84mEGpHv8Ujq) (was Order Run) | LC |
+| `po-intake` | [Skylinks PO Intake](https://claude.ai/artifact/QhJRWAtFKgCcLYMKz6jvhT) (replaced by Ordering & Receiving tab 6) | LC |
+| `proshop-system-map` | [Pro Shop System Map](https://claude.ai/artifact/7BZbxe9PA6sRS4pUChrHFx) | LC |
 
 ## Workflow
 

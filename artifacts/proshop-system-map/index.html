@@ -1,0 +1,465 @@
+<title>Pro Shop System Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: black band header + gold rule (Skylinks house style), one reading column, a wide diagram, square corners. */
+:root{
+  --bg:#ffffff; --surface:#f6f5f2; --line:#e3e0d8; --fg:#151513; --muted:#66625a;
+  --band:#000000; --gold:#eeb02b; --gold-ink:#8a6200;
+  --ok:#2f7d4f; --warn:#a86400; --bad:#b3362c; --idle:#7a766e;
+  --ok-bg:#e8f2ec; --warn-bg:#f7eedd; --bad-bg:#f6e4e2; --idle-bg:#efeeeb;
+  --f-body:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121211; --surface:#1b1b19; --line:#2f2e2a; --fg:#f1efe9; --muted:#a39f95;
+  --gold-ink:#eeb02b; --ok:#6cc191; --warn:#e7a43b; --bad:#f07a6f; --idle:#9a968d;
+  --ok-bg:#16271d; --warn-bg:#2a2112; --bad-bg:#2b1716; --idle-bg:#22221f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121211; --surface:#1b1b19; --line:#2f2e2a; --fg:#f1efe9; --muted:#a39f95;
+  --gold-ink:#eeb02b; --ok:#6cc191; --warn:#e7a43b; --bad:#f07a6f; --idle:#9a968d;
+  --ok-bg:#16271d; --warn-bg:#2a2112; --bad-bg:#2b1716; --idle-bg:#22221f; color-scheme:dark}
+*{box-sizing:border-box;border-radius:0}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.band{background:var(--band);color:#fff;border-bottom:6px solid var(--gold)}
+header.band .wrap{padding-block:26px 22px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h1{font-weight:800;font-size:clamp(26px,4.4vw,38px);margin:6px 0 6px;letter-spacing:-.01em;text-wrap:balance}
+header p{margin:0;color:#d4d2cc;max-width:70ch}
+main{padding-block:8px 64px}
+section{padding-top:36px}
+h2{font-size:21px;font-weight:800;margin:0 0 6px;text-wrap:balance}
+h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:22px 0 8px}
+p.lede{color:var(--muted);margin:0 0 16px;max-width:72ch}
+p{max-width:72ch}
+.tldr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border:1px solid var(--line);border-top:4px solid var(--gold);margin-top:22px}
+.tldr>div{padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.tldr b{display:block;font-size:13px;margin-bottom:2px}
+.tldr span{font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border:1px solid currentColor;white-space:nowrap;vertical-align:1px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.idle{color:var(--idle)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.gloss div{background:var(--surface);border:1px solid var(--line);padding:12px 14px;min-width:0}
+.gloss dt{font-weight:800;font-size:14px}
+.gloss dd{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.gloss em{font-style:normal;color:var(--fg);font-weight:600}
+.diagram{overflow-x:auto;border:1px solid var(--line);background:var(--surface);padding:12px}
+.diagram svg{display:block;min-width:900px;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:2px solid currentColor}
+.tbl{overflow-x:auto;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:9px 10px;background:var(--surface);color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;min-width:150px}
+.mono{font-family:var(--f-mono);font-size:12px}
+.issue{border:1px solid var(--line);border-left:6px solid var(--bad);padding:14px 16px;margin:0 0 12px;background:var(--bg)}
+.issue.w{border-left-color:var(--warn)}
+.issue h4{margin:0 0 4px;font-size:15px}
+.issue p{margin:4px 0;font-size:14px}
+.issue .who{font-size:12px;color:var(--muted);font-weight:600}
+ol.rank{padding-left:0;list-style:none;counter-reset:r;margin:0}
+ol.rank li{counter-increment:r;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.rank li::before{content:counter(r);font-family:var(--f-mono);font-weight:600;color:var(--gold-ink)}
+ol.rank b{display:block}
+ol.rank span{color:var(--muted);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:1px solid var(--line)}
+.steps div{padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.steps .n{font-family:var(--f-mono);font-size:11px;color:var(--gold-ink);font-weight:600}
+.steps b{display:block;font-size:14px}
+.steps span{font-size:13px;color:var(--muted)}
+.callout{border-left:6px solid var(--gold);background:var(--surface);padding:12px 16px;font-size:14px;max-width:none}
+ul.check{padding-left:20px;margin:6px 0}
+ul.check li{margin:4px 0}
+footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px;margin-top:40px}
+a{color:var(--gold-ink)}
+@media (max-width:640px){body{font-size:14.5px}}
+@media print{
+  :root,:root[data-theme="dark"]{--bg:#fff;--surface:#f6f5f2;--line:#d9d5cc;--fg:#151513;--muted:#5d5951;--gold-ink:#8a6200;--ok:#2f7d4f;--warn:#a86400;--bad:#b3362c;--idle:#6f6b63;--ok-bg:#e8f2ec;--warn-bg:#f7eedd;--bad-bg:#f6e4e2;--idle-bg:#efeeeb;color-scheme:light}
+  body{font-size:11.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .diagram{overflow:visible;padding:6px}.diagram svg{min-width:0}
+  .tbl{overflow:visible}
+  section{break-inside:auto;padding-top:20px}
+  .diagram,.issue,.gloss div,tr,.steps,.callout,ol.rank li{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  #today,#future,#map{break-before:page}
+}
+@page{size:letter;margin:0.45in}
+</style>
+
+<header class="band"><div class="wrap">
+  <div class="eyebrow">Skylinks at Buchanan Fields · Pro Shop · Audit of Nov 25, 2026</div>
+  <h1>How Ordering &amp; Receiving works</h1>
+  <p>What each part does, where its numbers come from, which "workers" run it, what's broken and why, and where we can spend less AI usage. Written for staff, with a short list for Ian at the end.</p>
+</div></header>
+
+<main class="wrap">
+
+<div class="tldr">
+  <div><b><span class="pill ok">Works</span> Receiving</b><span>Scan on tab 6, then "process the PO queue" in Claude Code. SF Naturals and Golden Brands done end to end today.</span></div>
+  <div><b><span class="pill ok">Works</span> Ordering tabs 1–5</b><span>Numbers refresh every Monday. The Map and tab 5 use no AI at all.</span></div>
+  <div><b><span class="pill bad">Broken</span> Both page buttons</b><span>"Fill my carts" and "Enter in Lightspeed" start Claude on a cloud computer that can't reach your Chrome.</span></div>
+  <div><b><span class="pill warn">Biggest saving</span> Use Supabase</b><span>Ian's Supabase already copies Lightspeed every hour. The Monday run could read it instead of clicking through Lightspeed.</span></div>
+</div>
+
+<section id="words">
+  <h2>The words, in normal language</h2>
+  <p class="lede">Ian's picture is a good one: the page is the <em>engine</em>, workers do the jobs, dashboards show the results. Here is every term you'll hear.</p>
+  <dl class="gloss">
+    <div><dt>Engine</dt><dd>The <em>Pro Shop Ordering &amp; Receiving</em> page. It holds the numbers, your pars and matches, the order list and the invoice queue. It doesn't do outside jobs itself; it hands them to workers.</dd></div>
+    <div><dt>Worker</dt><dd>Anything that does one job for you without you clicking every step: fill a vendor cart, enter a PO, refresh the Monday numbers. Some workers are Claude (uses AI), some are plain code (free).</dd></div>
+    <div><dt>Dashboard</dt><dd>A page of reports to read: tabs 1, 2 and 3 (Sales, Money, Ideas). They show numbers; they don't change anything.</dd></div>
+    <div><dt>Connector</dt><dd>A cable between Claude and another app: Google Drive, Gmail, Notion, Supabase, Claude in Chrome. If a cable is unplugged, the worker that needs it stops.</dd></div>
+    <div><dt>Claude in Chrome</dt><dd>The extension that lets Claude use <em>your</em> Chrome, where you're already signed in to Lightspeed and vendor sites. Every worker that touches Lightspeed or a vendor site needs it.</dd></div>
+    <div><dt>Task (scheduled or button)</dt><dd>A saved Claude job with its own instructions. It starts on a timer (Monday Order Run) or when a page button is pressed (Fill my carts). It runs as its own Claude session.</dd></div>
+    <div><dt>Skill</dt><dd>A written procedure Claude follows when you ask, like the PO worker behind "process the PO queue". Lives in the GitHub repo.</dd></div>
+    <div><dt>Database (page memory)</dt><dd>Where the page saves things for everyone: your Map pars, "ordered" checks, the invoice queue. Saving there uses no AI.</dd></div>
+    <div><dt>Supabase</dt><dd>Ian's data warehouse. A program copies Lightspeed sales, stock and more into it every hour. Reading it is one quick question instead of many Lightspeed pages.</dd></div>
+    <div><dt>GitHub repo</dt><dd>The shared filing cabinet for the code and instructions. Ian reviews changes there before they become official.</dd></div>
+    <div><dt>Commit / Push origin</dt><dd>A commit is a saved change on your laptop. <em>Push origin</em> uploads those saved changes to GitHub. Until you push, only your laptop has them and Ian can't see them in the PR.</dd></div>
+    <div><dt>PR (pull request)</dt><dd>"Ian, please review these changes." PR #28 holds everything from today's receiving work.</dd></div>
+  </dl>
+</section>
+
+<section id="map">
+  <h2>What connects to what</h2>
+  <p class="lede">Left: where data comes from. Middle: the engine and its tabs. Right: the workers and where their results land. Colors show today's status.</p>
+  <div class="diagram">
+  <svg viewBox="0 0 1000 640" role="img" aria-labelledby="mapTitle">
+    <title id="mapTitle">Sources feed the Ordering and Receiving page; workers move data between the page, Lightspeed, vendor sites, Gmail and Drive.</title>
+    <style>
+      .t{font:600 13px var(--f-body);fill:var(--fg)} .s{font:500 11px var(--f-body);fill:var(--muted)}
+      .h{font:800 11px var(--f-body);letter-spacing:.12em;fill:var(--muted)}
+      .box{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+      .eng{fill:var(--bg);stroke:var(--gold);stroke-width:3}
+      .tab{fill:var(--surface);stroke:var(--line)}
+      .w-ok{fill:var(--ok-bg);stroke:var(--ok);stroke-width:2} .w-bad{fill:var(--bad-bg);stroke:var(--bad);stroke-width:2}
+      .w-warn{fill:var(--warn-bg);stroke:var(--warn);stroke-width:2} .w-idle{fill:var(--idle-bg);stroke:var(--idle);stroke-width:2;stroke-dasharray:5 4}
+      .ln{stroke:var(--muted);stroke-width:1.5;fill:none} .ln-bad{stroke:var(--bad);stroke-width:2;fill:none;stroke-dasharray:6 5}
+      .ln-new{stroke:var(--warn);stroke-width:2;fill:none;stroke-dasharray:3 4}
+      .ah{fill:var(--muted)} .ahb{fill:var(--bad)} .ahw{fill:var(--warn)}
+    </style>
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahb" d="M0,0L10,5L0,10z"/></marker>
+      <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahw" d="M0,0L10,5L0,10z"/></marker>
+    </defs>
+
+    <text class="h" x="20" y="24">SOURCES</text>
+    <text class="h" x="365" y="24">ENGINE</text>
+    <text class="h" x="700" y="24">WORKERS → WHERE RESULTS GO</text>
+
+    <!-- sources -->
+    <rect class="box" x="20" y="40" width="210" height="58"/><text class="t" x="32" y="64">Lightspeed Retail</text><text class="s" x="32" y="82">sales, stock, items, POs</text>
+    <rect class="box" x="20" y="112" width="210" height="58"/><text class="t" x="32" y="136">Supabase (Ian)</text><text class="s" x="32" y="154">hourly copy of Lightspeed</text>
+    <rect class="box" x="20" y="184" width="210" height="58"/><text class="t" x="32" y="208">Vendor invoices</text><text class="s" x="32" y="226">photos / PDF on tab 6</text>
+    <rect class="box" x="20" y="256" width="210" height="58"/><text class="t" x="32" y="280">Notion</text><text class="s" x="32" y="298">approvals, Task List log</text>
+    <rect class="box" x="20" y="470" width="210" height="58"/><text class="t" x="32" y="494">Vendor portals</text><text class="s" x="32" y="512">SipMarket, pepr, Proof…</text>
+    <rect class="box" x="20" y="542" width="210" height="58"/><text class="t" x="32" y="566">Gmail · Google Drive</text><text class="s" x="32" y="584">rep emails · invoice scans</text>
+
+    <!-- engine -->
+    <rect class="eng" x="300" y="40" width="330" height="560"/>
+    <text class="t" x="318" y="66" style="font-weight:800">Ordering &amp; Receiving page</text>
+    <text class="s" x="318" y="84">the engine · one link, shared data</text>
+    <rect class="tab" x="318" y="100" width="294" height="40"/><text class="t" x="330" y="125">1 Sales · 2 Money · 3 Ideas</text><text class="s" x="540" y="125">dashboards</text>
+    <rect class="tab" x="318" y="150" width="294" height="40"/><text class="t" x="330" y="175">4 Map</text><text class="s" x="440" y="175">pars + vendor matches</text>
+    <rect class="tab" x="318" y="200" width="294" height="40"/><text class="t" x="330" y="225">5 This week's order</text><text class="s" x="490" y="225">math, no AI</text>
+    <rect class="tab" x="318" y="250" width="294" height="40"/><text class="t" x="330" y="275">6 Receive invoices</text><text class="s" x="470" y="275">reads with Claude</text>
+    <rect class="tab" x="318" y="300" width="294" height="40"/><text class="t" x="330" y="325">PO Score</text><text class="s" x="420" y="325">ordered vs entered vs received</text>
+    <text class="s" x="318" y="372">Page memory (database):</text>
+    <text class="s" x="318" y="390">map pars · ordered checks · invoice queue ·</text>
+    <text class="s" x="318" y="408">saved invoice matches · PO Score</text>
+    <text class="s" x="318" y="440">Baked-in data (refreshed Mondays):</text>
+    <text class="s" x="318" y="458">sales, money, ideas, stock, case sizes</text>
+
+    <!-- workers -->
+    <rect class="w-ok" x="700" y="40" width="280" height="62"/><text class="t" x="712" y="64">Monday Order Run</text><text class="s" x="712" y="82">Claude task · Mon 6:38am · your Mac</text><text class="s" x="712" y="96">reads Lightspeed in Chrome, refreshes tabs</text>
+    <rect class="w-ok" x="700" y="118" width="280" height="62"/><text class="t" x="712" y="142">PO worker ("process the PO queue")</text><text class="s" x="712" y="160">Claude Code chat · you paste it</text><text class="s" x="712" y="174">enters POs, costs, check-in, breakdown</text>
+    <rect class="w-bad" x="700" y="196" width="280" height="62"/><text class="t" x="712" y="220">Enter in Lightspeed button</text><text class="s" x="712" y="238">Claude task · runs in the cloud</text><text class="s" x="712" y="252">can't reach Chrome → stops</text>
+    <rect class="w-bad" x="700" y="274" width="280" height="62"/><text class="t" x="712" y="298">Fill my carts button</text><text class="s" x="712" y="316">Claude task · runs in the cloud</text><text class="s" x="712" y="330">can't reach Chrome → stops in ~8 sec</text>
+    <rect class="w-idle" x="700" y="352" width="280" height="76"/><text class="t" x="712" y="376">Extension cart workers</text><text class="s" x="712" y="394">plain code in your Chrome · no AI</text><text class="s" x="712" y="408">1 main + 6 vendor mini workers</text><text class="s" x="712" y="422">built on dev-lc, not merged yet</text>
+    <rect class="w-ok" x="700" y="444" width="280" height="48"/><text class="t" x="712" y="466">Supabase sync (Ian)</text><text class="s" x="712" y="482">every hour · 0 failures this week</text>
+
+    <!-- arrows: sources to engine -->
+    <path class="ln" d="M230,69 C260,69 270,120 318,120" marker-end="url(#a)"/>
+    <path class="ln-new" d="M230,141 C262,141 270,170 318,170" marker-end="url(#aw)"/>
+    <path class="ln" d="M230,213 C262,213 270,270 318,270" marker-end="url(#a)"/>
+    <!-- workers -->
+    <path class="ln" d="M700,71 C660,71 660,120 612,120" marker-end="url(#a)"/>
+    <path class="ln" d="M612,275 C660,275 660,149 700,149" marker-end="url(#a)"/>
+    <path class="ln-bad" d="M612,280 C650,280 660,227 700,227" marker-end="url(#ab)"/>
+    <path class="ln-bad" d="M612,220 C655,220 660,305 700,305" marker-end="url(#ab)"/>
+    <path class="ln" d="M612,230 C650,230 660,390 700,390" marker-end="url(#a)" stroke-dasharray="2 4"/>
+    <!-- results -->
+    <path class="ln" d="M700,410 C640,470 300,470 232,499" marker-end="url(#a)" stroke-dasharray="2 4"/>
+    <path class="ln" d="M700,468 C600,468 560,140 260,141" marker-end="url(#a)" opacity=".7"/>
+    <text class="s" x="318" y="520">Results land outside the page:</text>
+    <text class="s" x="318" y="538">PO worker → POs, costs, stock in Lightspeed</text>
+    <text class="s" x="318" y="556">cart workers → vendor carts · Gmail drafts</text>
+    <text class="s" x="318" y="574">tab 6 → invoice scans in Google Drive</text>
+
+    <!-- legend inside -->
+    <rect class="w-ok" x="700" y="520" width="14" height="14"/><text class="s" x="722" y="532">working</text>
+    <rect class="w-bad" x="790" y="520" width="14" height="14"/><text class="s" x="812" y="532">broken today</text>
+    <rect class="w-idle" x="700" y="546" width="14" height="14"/><text class="s" x="722" y="558">built, not switched on</text>
+    <line class="ln-new" x1="700" y1="580" x2="730" y2="580"/><text class="s" x="738" y="584">suggested new link</text>
+  </svg>
+  </div>
+  <div class="legend"><span class="ok"><i></i>Working</span><span class="bad"><i></i>Broken today</span><span class="idle"><i></i>Built, not switched on</span><span class="warn"><i></i>Suggested new link (Supabase → page)</span></div>
+</section>
+
+<section id="today">
+  <h2>Today: your process, step by step</h2>
+  <p class="lede">What happens from Monday's numbers to a received delivery, who or what does each step, and which steps use AI.</p>
+  <div class="diagram">
+  <svg viewBox="0 0 1000 560" role="img" aria-labelledby="todayTitle">
+    <title id="todayTitle">Ordering: Monday task refreshes the page, you set pars, tab 5 builds the order, carts are filled, you submit. Receiving: tab 6 reads the invoice, you save, Claude Code enters the PO, you approve check-in, Claude checks in and breaks down cases.</title>
+    <style>
+      .you{fill:var(--bg);stroke:var(--gold);stroke-width:2.5}
+      .pg{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+      .lane{font:800 12px var(--f-body);letter-spacing:.14em;fill:var(--gold-ink)}
+      .tag{font:800 9.5px var(--f-body);letter-spacing:.08em}
+    </style>
+    <text class="lane" x="20" y="26">ORDERING</text>
+    <!-- row 1 -->
+    <rect class="w-ok" x="20" y="40" width="172" height="74"/><text class="t" x="30" y="62">Monday 6:38am</text><text class="s" x="30" y="80">Claude task opens</text><text class="s" x="30" y="94">Lightspeed reports</text><text class="tag ok" x="30" y="108">AI · YOUR MAC + CHROME</text>
+    <rect class="pg" x="216" y="40" width="172" height="74"/><text class="t" x="226" y="62">Page refreshed</text><text class="s" x="226" y="80">tabs 1–3, Map numbers,</text><text class="s" x="226" y="94">PO Score</text><text class="tag idle" x="226" y="108">PAGE · FREE</text>
+    <rect class="you" x="412" y="40" width="172" height="74"/><text class="t" x="422" y="62">You set pars</text><text class="s" x="422" y="80">Map tab, saved</text><text class="s" x="422" y="94">for everyone</text><text class="tag warn" x="422" y="108">YOU</text>
+    <rect class="pg" x="608" y="40" width="172" height="74"/><text class="t" x="618" y="62">Order list</text><text class="s" x="618" y="80">tab 5 math:</text><text class="s" x="618" y="94">par − on hand</text><text class="tag idle" x="618" y="108">PAGE · FREE</text>
+    <rect class="w-bad" x="804" y="40" width="176" height="74"/><text class="t" x="814" y="62">Fill my carts</text><text class="s" x="814" y="80">Claude task starts in</text><text class="s" x="814" y="94">the cloud, no Chrome</text><text class="tag bad" x="814" y="108">AI · BROKEN</text>
+    <path class="ln" d="M192,77 H214" marker-end="url(#a)"/><path class="ln" d="M388,77 H410" marker-end="url(#a)"/><path class="ln" d="M584,77 H606" marker-end="url(#a)"/><path class="ln" d="M780,77 H802" marker-end="url(#a)"/>
+    <!-- row 2 -->
+    <path class="ln" d="M892,114 V140 H106 V162" marker-end="url(#a)"/>
+    <rect class="you" x="20" y="164" width="172" height="74"/><text class="t" x="30" y="186">Carts + rep emails</text><text class="s" x="30" y="204">today: by hand, or</text><text class="s" x="30" y="218">ask Claude in chat</text><text class="tag warn" x="30" y="232">YOU</text>
+    <rect class="you" x="216" y="164" width="172" height="74"/><text class="t" x="226" y="186">You submit / send</text><text class="s" x="226" y="204">on each vendor site</text><text class="s" x="226" y="218">and in Gmail</text><text class="tag warn" x="226" y="232">YOU</text>
+    <rect class="pg" x="412" y="164" width="172" height="74"/><text class="t" x="422" y="186">Marked ordered</text><text class="s" x="422" y="204">tab 5 checkbox,</text><text class="s" x="422" y="218">saved in the page</text><text class="tag idle" x="422" y="232">PAGE · FREE</text>
+    <rect class="w-ok" x="608" y="164" width="172" height="74"/><text class="t" x="618" y="186">PO Score</text><text class="s" x="618" y="204">next Monday checks</text><text class="s" x="618" y="218">POs in Lightspeed</text><text class="tag ok" x="618" y="232">AI · MONDAY TASK</text>
+    <path class="ln" d="M192,201 H214" marker-end="url(#a)"/><path class="ln" d="M388,201 H410" marker-end="url(#a)"/><path class="ln" d="M584,201 H606" marker-end="url(#a)"/>
+
+    <line x1="20" y1="276" x2="980" y2="276" stroke="var(--line)" stroke-width="1.5"/>
+    <text class="lane" x="20" y="306">RECEIVING</text>
+    <!-- row 3 -->
+    <rect class="you" x="20" y="320" width="172" height="74"/><text class="t" x="30" y="342">Delivery arrives</text><text class="s" x="30" y="360">photo or scan of</text><text class="s" x="30" y="374">the invoice</text><text class="tag warn" x="30" y="388">YOU</text>
+    <rect class="w-ok" x="216" y="320" width="172" height="74"/><text class="t" x="226" y="342">Tab 6 reads it</text><text class="s" x="226" y="360">read + double-check,</text><text class="s" x="226" y="374">suggests matches</text><text class="tag ok" x="226" y="388">AI · IN THE PAGE</text>
+    <rect class="you" x="412" y="320" width="172" height="74"/><text class="t" x="422" y="342">Fix red lines, Save</text><text class="s" x="422" y="360">scan → Drive,</text><text class="s" x="422" y="374">joins the queue</text><text class="tag warn" x="422" y="388">YOU</text>
+    <rect class="you" x="608" y="320" width="172" height="74"/><text class="t" x="618" y="342">Paste in Claude Code</text><text class="s" x="618" y="360">"process the</text><text class="s" x="618" y="374">PO queue", then Go</text><text class="tag warn" x="618" y="388">YOU</text>
+    <rect class="w-ok" x="804" y="320" width="176" height="74"/><text class="t" x="814" y="342">Claude enters PO</text><text class="s" x="814" y="360">total to the cent,</text><text class="s" x="814" y="374">item costs updated</text><text class="tag ok" x="814" y="388">AI · YOUR CHROME</text>
+    <path class="ln" d="M192,357 H214" marker-end="url(#a)"/><path class="ln" d="M388,357 H410" marker-end="url(#a)"/><path class="ln" d="M584,357 H606" marker-end="url(#a)"/><path class="ln" d="M780,357 H802" marker-end="url(#a)"/>
+    <!-- row 4 -->
+    <path class="ln" d="M892,394 V420 H106 V442" marker-end="url(#a)"/>
+    <rect class="you" x="20" y="444" width="172" height="74"/><text class="t" x="30" y="466">You count it</text><text class="s" x="30" y="484">then say</text><text class="s" x="30" y="498">"check it in"</text><text class="tag warn" x="30" y="512">YOU</text>
+    <rect class="w-ok" x="216" y="444" width="172" height="74"/><text class="t" x="226" y="466">Claude checks in</text><text class="s" x="226" y="484">breaks down cases,</text><text class="s" x="226" y="498">marks Finished</text><text class="tag ok" x="226" y="512">AI · YOUR CHROME</text>
+    <rect class="pg" x="412" y="444" width="172" height="74"/><text class="t" x="422" y="466">Logged</text><text class="s" x="422" y="484">queue history +</text><text class="s" x="422" y="498">Notion Task List</text><text class="tag idle" x="422" y="512">AUTOMATIC</text>
+    <rect class="w-bad" x="608" y="444" width="172" height="74"/><text class="t" x="618" y="466">Enter in Lightspeed</text><text class="s" x="618" y="484">button version of</text><text class="s" x="618" y="498">these steps</text><text class="tag bad" x="618" y="512">AI · BROKEN</text>
+    <path class="ln" d="M192,481 H214" marker-end="url(#a)"/><path class="ln" d="M388,481 H410" marker-end="url(#a)"/>
+  </svg>
+  </div>
+  <div class="legend"><span class="warn"><i></i>You</span><span class="idle"><i></i>The page (free)</span><span class="ok"><i></i>Claude, working (uses AI)</span><span class="bad"><i></i>Claude, broken</span></div>
+  <p class="callout"><b>Count today:</b> 18 boxes. You do 7. The page does 4 for free. Claude does 7, each using AI, and 2 of those are the broken button versions.</p>
+</section>
+
+<section id="future">
+  <h2>Proposed: the engine and its workers</h2>
+  <p class="lede">Ian's idea, applied everywhere it fits. The page stays the engine: it shows numbers, remembers decisions and holds the queue. Workers do the jobs. Most jobs are the same clicks every time, so plain-code workers can do them for free. Claude is kept for reading and judgment.</p>
+  <div class="diagram">
+  <svg viewBox="0 0 1000 620" role="img" aria-labelledby="futureTitle">
+    <title id="futureTitle">Supabase feeds data workers, which fill the page. The page hands jobs to code workers in the Chrome extension, which work in Lightspeed, vendor sites and Gmail. Claude workers only read invoices, match new items and help when a worker stops.</title>
+    <style>
+      .grp{font:800 11px var(--f-body);letter-spacing:.12em}
+      .code{fill:var(--ok-bg);stroke:var(--ok);stroke-width:2}
+      .data{fill:var(--idle-bg);stroke:var(--idle);stroke-width:2}
+      .ai{fill:var(--warn-bg);stroke:var(--warn);stroke-width:2}
+    </style>
+    <!-- data hub -->
+    <text class="grp idle" x="20" y="26">DATA HUB</text>
+    <rect class="box" x="20" y="40" width="200" height="104"/><text class="t" x="32" y="64">Supabase</text><text class="s" x="32" y="82">hourly copy of Lightspeed:</text><text class="s" x="32" y="96">sales, stock, items</text><text class="s" x="32" y="114">ask Ian to add: POs,</text><text class="s" x="32" y="128">case setups, costs</text>
+    <rect class="box" x="20" y="162" width="200" height="60"/><text class="t" x="32" y="186">Lightspeed</text><text class="s" x="32" y="204">where POs and stock live</text>
+    <rect class="box" x="20" y="240" width="200" height="60"/><text class="t" x="32" y="264">Vendor sites · Gmail</text><text class="s" x="32" y="282">carts and rep emails</text>
+
+    <!-- data workers -->
+    <text class="grp idle" x="20" y="340">DATA WORKERS · SCHEDULED · NO CHROME</text>
+    <rect class="data" x="20" y="354" width="200" height="54"/><text class="t" x="32" y="376">Supabase sync</text><text class="s" x="32" y="394">Ian · exists · hourly</text>
+    <rect class="data" x="20" y="418" width="200" height="54"/><text class="t" x="32" y="440">Weekly numbers</text><text class="s" x="32" y="458">Supabase → tabs 1–3, Map</text>
+    <rect class="data" x="20" y="482" width="200" height="54"/><text class="t" x="32" y="504">Item list</text><text class="s" x="32" y="522">Supabase → tab 6 matching</text>
+    <path class="ln" d="M120,144 V352" marker-end="url(#a)" opacity=".5"/>
+
+    <!-- engine -->
+    <rect class="eng" x="270" y="40" width="300" height="496"/>
+    <text class="t" x="288" y="66" style="font-weight:800">ENGINE · Ordering &amp; Receiving</text>
+    <text class="s" x="288" y="86">Shows: sales, money, ideas, PO Score</text>
+    <text class="s" x="288" y="104">Remembers: pars, matches, ordered, queue</text>
+    <text class="s" x="288" y="122">You decide: pars, which vendors, Go,</text>
+    <text class="s" x="288" y="136">check it in</text>
+    <rect class="tab" x="288" y="160" width="264" height="44"/><text class="t" x="300" y="187">Order (tab 5) → hand to workers</text>
+    <rect class="tab" x="288" y="216" width="264" height="44"/><text class="t" x="300" y="243">Queue (tab 6) → hand to workers</text>
+    <rect class="tab" x="288" y="272" width="264" height="44"/><text class="t" x="300" y="299">Progress shown live per worker</text>
+    <text class="s" x="288" y="350">Every button starts a worker that</text>
+    <text class="s" x="288" y="366">runs in your own Chrome, so no</text>
+    <text class="s" x="288" y="382">connector to the cloud is needed.</text>
+    <path class="ln" d="M220,445 H268" marker-end="url(#a)"/><path class="ln" d="M220,509 C245,509 245,238 268,238" marker-end="url(#a)"/>
+
+    <!-- code workers -->
+    <text class="grp ok" x="620" y="26">CODE WORKERS · EXTENSION · FREE</text>
+    <rect class="code" x="620" y="40" width="360" height="70"/><text class="t" x="632" y="62">Cart worker × 6 vendors</text><text class="s" x="632" y="80">GoldenBrands · SF Naturals · Breakthru ·</text><text class="s" x="632" y="94">Southern Wine · Markstein · Muscle Foods</text>
+    <rect class="code" x="620" y="118" width="360" height="48"/><text class="t" x="632" y="140">Email draft worker</text><text class="s" x="632" y="156">pre-filled Gmail for the 13 email vendors</text>
+    <rect class="code" x="620" y="174" width="360" height="48"/><text class="t" x="632" y="196">PO entry worker</text><text class="s" x="632" y="212">PO, lines, charges, discount, verify, costs</text>
+    <rect class="code" x="620" y="230" width="360" height="48"/><text class="t" x="632" y="252">Check-in &amp; breakdown worker</text><text class="s" x="632" y="268">receive, add to stock, break down, Finished</text>
+    <rect class="code" x="620" y="286" width="360" height="48"/><text class="t" x="632" y="308">PO Score worker</text><text class="s" x="632" y="324">ordered vs entered vs received</text>
+    <path class="ln" d="M552,182 C590,182 590,75 618,75" marker-end="url(#a)"/><path class="ln" d="M552,186 C590,186 590,142 618,142" marker-end="url(#a)"/>
+    <path class="ln" d="M552,238 C590,238 590,198 618,198" marker-end="url(#a)"/><path class="ln" d="M552,242 C590,242 590,254 618,254" marker-end="url(#a)"/>
+
+    <!-- claude workers -->
+    <text class="grp warn" x="620" y="372">CLAUDE WORKERS · AI ONLY WHERE NEEDED</text>
+    <rect class="ai" x="620" y="386" width="360" height="48"/><text class="t" x="632" y="408">Invoice reader</text><text class="s" x="632" y="424">1 read; 2nd only when unsure</text>
+    <rect class="ai" x="620" y="442" width="360" height="48"/><text class="t" x="632" y="464">New-item matcher</text><text class="s" x="632" y="480">first invoice from a vendor, new products</text>
+    <rect class="ai" x="620" y="498" width="360" height="48"/><text class="t" x="632" y="520">Problem helper</text><text class="s" x="632" y="536">when a code worker stops, Claude explains</text>
+    <path class="ln" d="M552,250 C600,250 590,410 618,410" marker-end="url(#a)" stroke-dasharray="2 4"/>
+
+    <text class="s" x="270" y="580">Code workers: same clicks every time, run in your Chrome, cost nothing per run.</text>
+    <text class="s" x="270" y="598">Claude workers: reading paper, judging a match, explaining a problem.</text>
+  </svg>
+  </div>
+  <div class="legend"><span class="ok"><i></i>Code worker (no AI)</span><span class="idle"><i></i>Data worker (scheduled)</span><span class="warn"><i></i>Claude worker (AI)</span></div>
+
+  <h3>Every place a worker can replace the engine or Claude</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Worker</th><th>Replaces today</th><th>Type</th><th>AI?</th><th>Where it stands</th></tr></thead>
+    <tbody>
+      <tr><td>Cart worker × 6</td><td>Fill my carts Claude task</td><td>Code (extension)</td><td><span class="pill ok">No</span></td><td>Built on dev-lc. Ian merges, you load the extension.</td></tr>
+      <tr><td>Email draft worker</td><td>Claude writing Gmail drafts</td><td>Code (extension)</td><td><span class="pill ok">No</span></td><td>The extension already opens pre-filled Gmail; small step.</td></tr>
+      <tr><td>PO entry worker</td><td>"process the PO queue" steps 1–6</td><td>Code (extension)</td><td><span class="pill ok">No</span></td><td>New. Every step was proven on PO #851 and #852.</td></tr>
+      <tr><td>Check-in &amp; breakdown worker</td><td>"check it in" steps</td><td>Code (extension)</td><td><span class="pill ok">No</span></td><td>New. Steps proven; it re-checks every count.</td></tr>
+      <tr><td>PO Score worker</td><td>Monday Claude check of POs</td><td>Code or data</td><td><span class="pill ok">No</span></td><td>Easiest once Supabase also copies POs.</td></tr>
+      <tr><td>Weekly numbers worker</td><td>Monday Claude task reading Lightspeed pages</td><td>Data (Supabase)</td><td><span class="pill warn">Little</span></td><td>Ian: Supabase views for tabs 1–3. A light task writes them to the page.</td></tr>
+      <tr><td>Item list worker</td><td>Claude refreshing the tab 6 item list</td><td>Data (Supabase)</td><td><span class="pill ok">No</span></td><td>Supabase already has all 2,417 items.</td></tr>
+      <tr><td>Invoice reader</td><td>Stays Claude, used less</td><td>Claude</td><td><span class="pill warn">Yes</span></td><td>Second read only when the first was unsure.</td></tr>
+      <tr><td>New-item matcher · Problem helper</td><td>Claude doing whole runs</td><td>Claude</td><td><span class="pill warn">Only when needed</span></td><td>Called by the page or a worker when judgment is needed.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="callout"><b>With this build:</b> you keep only the deciding steps (pars, submit, count, approve). Code workers do the repeatable clicks for free: carts, emails, PO entry, check-in, breakdown, PO Score. Claude only reads invoices and steps in for new items or problems. Nothing depends on a cloud connector reaching your Chrome, because the workers live in your Chrome.</p>
+  <h3>Suggested order to build it</h3>
+  <ol class="rank">
+    <li><div><b>Merge and switch on the cart workers</b><span>Already built. Fixes Fill my carts and removes its AI use.</span></div></li>
+    <li><div><b>Weekly numbers from Supabase</b><span>Biggest usage saving; Monday stops depending on your laptop.</span></div></li>
+    <li><div><b>PO entry and check-in workers</b><span>Turns today's proven steps into buttons that always work.</span></div></li>
+    <li><div><b>Item list and PO Score from Supabase</b><span>Small once Supabase also copies POs and case setups.</span></div></li>
+    <li><div><b>Invoice reader: second read only when unsure</b><span>A one-line change on the page.</span></div></li>
+  </ol>
+</section>
+
+<section id="tabs">
+  <h2>Where each tab's numbers come from</h2>
+  <p class="lede">Opening, clicking and editing the page costs nothing. AI usage only happens when Claude reads or does something.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Tab</th><th>Where the data comes from</th><th>How fresh</th><th>Uses AI?</th></tr></thead>
+    <tbody>
+      <tr><td>1 · Last week's sales</td><td>The Monday Order Run reads Lightspeed's Items Sold and Sales by Category reports in your Chrome and writes the totals into the page.</td><td>Once a week. Current: week of Nov 16–22, pulled Nov 23.</td><td><span class="pill warn">Monday only</span></td></tr>
+      <tr><td>2 · Money</td><td>Same Monday run: Discounts and Inventory Assets reports, plus item costs, turned into profit, comps, dead stock.</td><td>Once a week.</td><td><span class="pill warn">Monday only</span></td></tr>
+      <tr><td>3 · Ideas</td><td>Same Monday run: rising, slowing and stockout items, worked out from the sales numbers.</td><td>Once a week.</td><td><span class="pill warn">Monday only</span></td></tr>
+      <tr><td>4 · Map</td><td>Item list, case sizes, stock and 12-week sales baked in on Nov 23. SF Naturals products matched from its order guide. Your pars and matches save to page memory (96 saves so far).</td><td>Item list: Nov 23. Your edits: live.</td><td><span class="pill ok">No</span></td></tr>
+      <tr><td>5 · This week's order</td><td>Math in the page: your Map par minus what's on hand, in whole cases. Vendors, reps and portals come from the page's vendor table.</td><td>Live from the Map.</td><td><span class="pill ok">No</span> until you press Fill my carts</td></tr>
+      <tr><td>6 · Receive invoices</td><td>Your photos/PDF. Claude reads each invoice twice (read + double-check) and suggests matches. Item list for matching is a saved copy of Lightspeed items.</td><td>Item list refreshed when I process the queue.</td><td><span class="pill warn">Yes, per invoice</span></td></tr>
+      <tr><td>PO Score</td><td>Monday run compares vendors you marked "ordered" with POs in Lightspeed.</td><td>Once a week.</td><td><span class="pill warn">Monday only</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="workers">
+  <h2>Every worker you have</h2>
+  <p class="lede">Six that touch ordering and receiving, plus a few unrelated tasks that still use AI every day.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Worker</th><th>Job</th><th>How it starts · where it runs</th><th>AI usage</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Monday Order Run</td><td>Refresh tabs 1–3, Map numbers, tab 5 inputs, PO Score.</td><td>Timer, Mondays 6:38am. Needs your Mac on with Chrome open.</td><td>High (strongest model, many Lightspeed pages)</td><td><span class="pill ok">Works</span></td></tr>
+      <tr><td>PO worker</td><td>Screen invoice, create PO, set costs, check in, break down cases, Finished.</td><td>You paste "process the PO queue" in Claude Code. Uses your Chrome.</td><td>Medium per invoice (mostly quick API calls)</td><td><span class="pill ok">Works</span></td></tr>
+      <tr><td>Invoice reader (tab 6)</td><td>Read invoice photos, double-check, suggest matches.</td><td>Read invoice button, inside the page.</td><td>Medium per invoice (2 reads, strongest model)</td><td><span class="pill ok">Works</span></td></tr>
+      <tr><td>Fill my carts button</td><td>Fill 6 portal carts, draft rep emails.</td><td>Button → Claude task "Fill Pro Shop Vendor Carts". Starts on a cloud computer.</td><td>Low (it quits fast), but wasted</td><td><span class="pill bad">Broken</span></td></tr>
+      <tr><td>Enter in Lightspeed button</td><td>Same as PO worker, from the page.</td><td>Button → Claude task "Enter Pro Shop POs". Cloud computer.</td><td>Low (quits), wasted</td><td><span class="pill bad">Broken</span></td></tr>
+      <tr><td>Extension cart workers</td><td>Fill carts at GoldenBrands, SF Naturals, Breakthru, Southern Wine, Markstein, Muscle Foods.</td><td>Skylinks Tools extension → Pro Shop Orders. Runs in your Chrome.</td><td>None</td><td><span class="pill idle">Not switched on</span></td></tr>
+      <tr><td>Supabase sync</td><td>Copy Lightspeed sales, stock, tee times, SelectPi and more every hour.</td><td>Ian's program, on its own.</td><td>None</td><td><span class="pill ok">Works</span></td></tr>
+      <tr><td>Linksopedia weather ×2</td><td>Morning and midday weather checks.</td><td>Timers, every day, cloud.</td><td>Daily, strongest model</td><td><span class="pill ok">Runs</span></td></tr>
+      <tr><td>Old paused copies ×4</td><td>Older Fill carts / Order Run / PO Score / gift-card reminder.</td><td>Paused.</td><td>None</td><td><span class="pill idle">Paused</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="broken">
+  <h2>What's broken or risky, and why</h2>
+  <div class="issue">
+    <h4>1. Fill my carts and Enter in Lightspeed stop right away</h4>
+    <p><b>What happens:</b> the button does start Claude. But the run starts on a cloud computer, and from there Claude in Chrome wasn't reachable, so it can't open Lightspeed or vendor sites. The Nov 25 Fill my carts run quit after about 8 seconds; the 4 Enter in Lightspeed runs said "no Chrome".</p>
+    <p><b>Why:</b> a connector issue, not the page. Claude in Chrome has to be connected to these cloud runs, on your Mac, at the moment the button is pressed. Tying a task to your Mac makes its instructions editable only from that Mac.</p>
+    <p class="who">For Ian · Meanwhile: paste "process the PO queue" here for receiving; for carts, ask in chat or fill by hand.</p>
+  </div>
+  <div class="issue w">
+    <h4>2. The Fill my carts order arrives as a second message</h4>
+    <p>Each run first says "the order didn't come through", then reads it a moment later. It wastes a turn and makes the messages confusing.</p>
+    <p class="who">For Ian · How button data is passed to tasks</p>
+  </div>
+  <div class="issue w">
+    <h4>3. The Monday run depends on your Mac being awake</h4>
+    <p>It reads Lightspeed by clicking reports in your Chrome. If your laptop is closed at 6:38am Monday, nothing refreshes. Supabase would remove that dependency (see savings #1).</p>
+  </div>
+  <div class="issue w">
+    <h4>4. The page gets changed from three places</h4>
+    <p>The Monday run, Cowork chats and Claude Code all publish the page. Claude Code keeps a copy in GitHub for Ian; the others don't. Today the GitHub copy was two weeks behind and had to be caught up. Rule that fixes it: build changes only in Claude Code; the Monday run only swaps the numbers.</p>
+  </div>
+  <div class="issue w">
+    <h4>5. Two cart fillers exist</h4>
+    <p>The Claude button (broken) and the extension's per-vendor workers (built on your dev-lc branch, never merged). The extension ones are what Ian described as "one worker per vendor": plain code, no AI, faster.</p>
+    <p class="who">For Ian · Pick one; merge dev-lc and load the extension if it's the extension</p>
+  </div>
+  <div class="issue w">
+    <h4>6. Lightspeed data gaps show up at receiving</h4>
+    <p>Missing items (Cayman Jack Tropical 24oz), case counts that don't match (11 found, e.g. Heineken 24pk breaks into 12), and stale costs. Costs now update from invoices; items and case counts need a manager.</p>
+  </div>
+</section>
+
+<section id="usage">
+  <h2>Where AI usage goes, and how to spend less</h2>
+  <p class="lede">Ranked by how much each would save. Nothing here lowers accuracy.</p>
+  <ol class="rank">
+    <li><div><b>Monday run reads Supabase instead of Lightspeed pages</b><span>Today Claude opens dozens of Lightspeed reports in Chrome every Monday. Supabase already has the same sales and stock, updated hourly, back to Dec 2023. One query replaces the clicking, and it works even when your laptop is closed.</span></div></li>
+    <li><div><b>Fill carts with the extension's workers, not Claude</b><span>Plain code that fills each portal costs nothing per run. Keep Claude for problems only.</span></div></li>
+    <li><div><b>Use a lighter model for routine jobs</b><span>Every task runs on the strongest model. Data refreshes, weather checks and cart fills don't need it; a lighter model costs much less.</span></div></li>
+    <li><div><b>Double-check invoices only when needed</b><span>The second read runs on every invoice. Run it only when the first read was unsure or the totals don't tie. Most invoices would get one read.</span></div></li>
+    <li><div><b>Keep receiving in one chat</b><span>Long chats cost more per message. Start a fresh Claude Code chat for each delivery day and paste "process the PO queue".</span></div></li>
+    <li><div><b>Refresh the item list from Supabase</b><span>The tab 6 item list can come from Supabase (2,417 items) instead of reading Lightspeed.</span></div></li>
+  </ol>
+</section>
+
+<section id="receiving">
+  <h2>Your receiving routine for now</h2>
+  <div class="steps">
+    <div><span class="n">Step 1</span><b>Scan on tab 6</b><span>Read invoice, fix red lines only, Save to queue.</span></div>
+    <div><span class="n">Step 2</span><b>Paste in Claude Code</b><span>"process the PO queue". Chrome open, signed in to Lightspeed.</span></div>
+    <div><span class="n">Step 3</span><b>Say Go</b><span>Claude creates the PO, matches the total to the cent, updates costs.</span></div>
+    <div><span class="n">Step 4</span><b>Say check it in</b><span>After counting: check-in, break down cases, Finished.</span></div>
+  </div>
+  <p class="callout">Only three things stop a PO: no Lightspeed item, a size or pack that doesn't match the item, or numbers that don't add up. Everything else is a gray note.</p>
+</section>
+
+<section id="ian">
+  <h2>To go over with Ian</h2>
+  <ul class="check">
+    <li>Make Claude in Chrome reachable from button tasks (Fill my carts, Enter in Lightspeed), or run them on the Mac some other way.</li>
+    <li>If tasks stay tied to the Mac: switch their instructions to a short permanent version, and have the page send the current steps with each press.</li>
+    <li>Fix the "order arrives as a second message" behavior on button runs.</li>
+    <li>Choose the cart filler: extension workers (merge dev-lc, load the extension) or the Claude button.</li>
+    <li>Connect the Monday Order Run to Supabase so it stops reading Lightspeed pages.</li>
+    <li>Move routine tasks to a lighter model.</li>
+    <li>Review and merge PR #28 (receiving), and decide on PR #26 (older copy of the same page).</li>
+    <li>Manager list in Lightspeed: create Cayman Jack Tropical 24oz if real; fix 11 case counts.</li>
+  </ul>
+</section>
+
+<section id="github">
+  <h2>Why GitHub and "Push origin"?</h2>
+  <p>The page you use lives on claude.ai. Its source code and the PO worker's instructions also live in GitHub, so Ian can review every change, see what changed and undo it if something breaks. When I change something, I save it on your laptop (a <b>commit</b>). <b>Push origin</b> in GitHub Desktop uploads those saves to GitHub, where PR #28 picks them up for Ian. If you don't push, the page still works; the changes just aren't backed up or reviewed yet. Never commit your PDFs or the <span class="mono">.DS_Store</span> files that GitHub Desktop lists.</p>
+</section>
+
+<footer>Audit by Claude on Nov 25, 2026, from the page's code, its saved data, the task run logs and Supabase. Usage levels are relative, not measured costs.</footer>
+</main>
