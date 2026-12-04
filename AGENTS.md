@@ -89,15 +89,19 @@ There is no build step and no test framework for this app.
 
 A `code-review-graph` MCP server is configured for this repo (`.mcp.json`). It's optional and needs `uv` installed, so it's fine if it isn't available on your machine. It's a local knowledge-graph tool for structural code navigation (semantic search, impact radius, caller/callee tracing, dead-code detection, execution-flow tracing). When it's connected and available, prefer it over raw Grep/Glob/Read for exploration, debugging, refactor-planning, and change-review tasks — it's typically faster and cheaper in tokens, and surfaces structural context (callers, dependents, test coverage) that plain file scanning won't. When it isn't available or doesn't cover what you need, fall back to normal Grep/Glob/Read without hesitation.
 
-Four skills under `.claude/skills/` wrap this tool for common workflows:
+Four skills under `.claude/skills/` wrap this tool for common workflows (a fifth, `skylinks-spec`, writes specs; see Specs below):
 - `debug-issue` — trace a bug via `semantic_search_nodes`, caller/callee tracing, and `detect_changes`.
 - `explore-codebase` — get architecture/community overview before drilling into specifics.
 - `refactor-safely` — preview renames and dead-code candidates before applying them.
 - `review-changes` — risk-scored diff review plus impact radius and test-coverage checks.
 
+## Specs (Skylinks Build Standard)
+
+Every module and shared artifact has a `SPEC.md` beside its code: `extension/modules/<id>/SPEC.md` or `artifacts/<slug>/SPEC.md`. Start from [SPEC_TEMPLATE.md](SPEC_TEMPLATE.md). The spec says what the tool must do (R1, R2...), what it must never do, and how a person checks it works. Read it before changing a tool; change it first when behavior changes. Prototypes built in Claude chat keep their spec on the Claude Artifact Registry page until they graduate into this repo. Rules, risk tiers and graduation steps: [PROTOCOLS.md](PROTOCOLS.md) section 9. The `skylinks-spec` skill in `.claude/skills/` interviews the owner and writes the spec.
+
 ## Shared artifacts (`artifacts/`)
 
-This repo also holds the team's shared claude.ai Artifacts, one folder per artifact at `artifacts/<slug>/`, each with `index.html` and `README.md`. These pages are not loaded by the extension and are not injected by `popup.js`. Before building or updating an artifact, read `artifacts/README.md`. Its rules: the repo file is the source and the Artifact is published from that file; work on a `<initials>/<slug>-<change>` branch and open a PR; never commit secrets, card data, payroll or customer PII.
+This repo also holds the team's shared claude.ai Artifacts, one folder per artifact at `artifacts/<slug>/`, each with `index.html`, `README.md` and `SPEC.md`. These pages are not loaded by the extension and are not injected by `popup.js`. Before building or updating an artifact, read `artifacts/README.md`. Its rules: the repo file is the source and the Artifact is published from that file; work on a `<initials>/<slug>-<change>` branch and open a PR; never commit secrets, card data, payroll or customer PII.
 
 ## For AI agents working here
 
