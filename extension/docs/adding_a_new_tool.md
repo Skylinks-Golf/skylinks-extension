@@ -1,5 +1,7 @@
 # Adding a New Tool
 
+Start with the spec: copy `SPEC_TEMPLATE.md` to `modules/<id>/SPEC.md` and fill sections 1-6 with the owner before writing code (PROTOCOLS.md section 9). Tier 1 modules (they write to a live system) need Ian's OK on the spec first.
+
 This walkthrough shows how to add a new integration to the extension. A tool that needs its own full page instead of a modal uses the `pages` field of its module (see `modules/orders/` and `orders/`).
 
 ## 1. Create the content script
@@ -138,7 +140,7 @@ If you built a tool on its own (a standalone page, script or Artifact) and want 
 - **How it gets its data today.** Inside the extension it reads through the staff member's signed-in session, so there are no stored passwords or keys. If the standalone version uses a key or token, say so before anything is copied. Never paste it into the chat or the repo.
 - **Which kind it is:** buttons on a vendor site (a content script, steps 1-3 above) or a full page of its own (`pages`, like `modules/orders/`).
 
-The agent then creates `modules/<id>/`, moves the code in, swaps hand-rolled modals, CSV, dates and API calls for the shared `content/core/` helpers, and registers it. Hosts need Ian's approval first (step 3). Keep real data out of the folder: sample data is made up.
+The agent then creates `modules/<id>/`, writes `SPEC.md` from what the tool already does (or copies it from the tool's Claude Artifact Registry page), moves the code in, swaps hand-rolled modals, CSV, dates and API calls for the shared `content/core/` helpers, and registers it. Hosts need Ian's approval first (step 3). Keep real data out of the folder: sample data is made up.
 
 ## 4. Finish up
 
