@@ -18,7 +18,7 @@ Keep it short. Plain words. No real customer, member, payroll or card data.
 | Registry | CAR-<n>: <link to the Claude Artifact Registry row> |
 | Owner | <first name> |
 | Phase | Agentic coding (graduated <YYYY-MM-DD>) |
-| Risk tier | Tier 1 (writes to a live system, handles personal or payment data, runs unattended, or used by staff who didn't build it) / Tier 2 (everything else) |
+| Risk tier | Tier 1 (writes to a live system, handles personal or payment data, or runs unattended) / Tier 2 (everything else) |
 | Spec approved | Tier 1: <YYYY-MM-DD> by Ian, <link to PR, chat or Comms thread>. Tier 2: not needed |
 | Code | <repo path, e.g. artifacts/<slug>/index.html or extension/modules/<id>/> |
 

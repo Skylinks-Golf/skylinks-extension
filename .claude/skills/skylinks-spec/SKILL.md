@@ -33,7 +33,7 @@ Ask only what you can't fill from the request, the code or the registry. Offer y
 
 ## 4. Set the risk tier
 
-- **Tier 1** if it writes to a live system (Lightspeed, Chronogolf, shared Notion data, Supabase, Airtable, vendor carts), handles customer, member, payroll or payment data, runs unattended (scheduled, webhook), or staff who didn't build it will rely on it.
+- **Tier 1** if it writes to a live system (Lightspeed, Chronogolf, shared Notion data, Supabase, Airtable, vendor carts), handles customer, member, payroll or payment data, or runs unattended (scheduled, webhook).
 - **Tier 2** otherwise (read-only dashboards, calculators, browser-only tools, personal views).
 - When unsure, Tier 1. In agentic coding, a Tier 1 spec needs Ian's (or Kiwi's) approval before code changes: record the date and source in the spec header and the registry's Spec Approved and Spec Approved By. Vibe-coding prototypes don't write to live systems at all; needing to write is a graduation trigger.
 
