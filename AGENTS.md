@@ -19,7 +19,7 @@ Skylinks Tools is a Chrome MV3 browser extension used by Skylinks Golf pro-shop 
 - **Manifest V3**, no build step — plain JS files, no bundler, no transpilation.
 - **Per-site content scripts** under `content/`, injected on demand via `chrome.scripting.executeScript` from the popup (not declared statically in the manifest).
 - **Shared modules** under `content/core/` (modal, API client, CSV, dates, pagination, table rendering, etc.) plus `content/utils.js`, all attached to a single global namespace, `window.SkylinksUtils`.
-- One vendored library: `content/vendor/chart.umd.min.js` (Chart.js UMD build, used by the snapshot reports).
+- Vendored libraries: `content/vendor/chart.umd.min.js` (Chart.js UMD build, snapshot reports) and `content/vendor/xlsx.full.min.js` (SheetJS, Save Payouts as Excel).
 - No package.json, no npm scripts, no test framework. CI runs `scripts/check-repo.js` on every PR (plain Node, no install).
 
 ## Structure
@@ -46,8 +46,10 @@ content/
   deputy.js               # Deputy: Weekly Hours Report
   merchantos_customer_type_sync.js # Lightspeed/MerchantOS: Sync Customer Type (writes to Lightspeed; see PROTOCOLS.md section 3)
   stripe.js               # Stripe: Save Stripe Report (pastes CSV from the skylinks-stripe-app Stripe App; no API calls)
+  stripe_payout.js        # Stripe: Save Payouts as Excel (reads the payout page's Summary + Transactions tables, or Stripe's itemized payout CSV -> .xlsx via vendor/xlsx.full.min.js; no API calls)
   tee_sheet_export.js     # Chronogolf tee sheet CSV export
   vendor/chart.umd.min.js # Vendored Chart.js
+  vendor/xlsx.full.min.js # Vendored SheetJS Community (writes .xlsx for Save Payouts as Excel)
 orders/                  # Pro Shop Orders — a full extension page (app.html/app.js/config.js), not a content script.
                          # Opened from the popup's "Pro Shop Orders" buttons; reads Lightspeed via executeScript({func}). See orders/README.md
 icons/                   # Toolbar icons (16/24/32/48/128)

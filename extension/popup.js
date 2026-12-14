@@ -31,6 +31,7 @@ const TOOLS = [
   { match: url => url.includes('app.perfectvenue.com'), label: 'Weekly Analytics Report', color: 'btn-orange', files: ['content/perfectvenue.js'] },
   { match: url => url.includes('348a3926020407.na.deputy.com'), label: 'Weekly Hours Report', color: 'btn-teal', files: ['content/deputy.js'] },
   { match: url => url.includes('dashboard.stripe.com'), label: 'Save Stripe Report', color: 'btn-blue', files: ['content/stripe.js'] },
+  { match: url => url.includes('dashboard.stripe.com'), label: 'Save Payouts as Excel', color: 'btn-blue', files: ['content/vendor/xlsx.full.min.js', 'content/stripe_payout.js'] },
 ];
 
 // Extension pages (not content scripts). Shown on every site; each opens orders/app.html#<tab>.

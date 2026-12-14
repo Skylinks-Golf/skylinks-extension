@@ -2,6 +2,9 @@
 
 Newest first. Bump `version` in `manifest.json` for any user-visible change and add a line here.
 
+## 1.12
+- Save Payouts as Excel (Stripe): on a payout page, one click reads the payout's Transactions list (all pages) and saves an Excel file with a Payouts summary sheet and an Items sheet, totals as real formulas. It checks the items against the page's own summary and payout amount, and stops with a warning instead of making a wrong file. Dates only (Stripe's page shows no times). Customer emails are stripped. For several payouts at once, pick the CSV from Stripe's Reports › Payout reconciliation › Itemized. Adds the vendored SheetJS library.
+
 ## 1.11
 - Export Tee Sheet: the default date is now today in Pacific time. It used UTC, so after about 4 PM Pacific it defaulted to tomorrow.
 
